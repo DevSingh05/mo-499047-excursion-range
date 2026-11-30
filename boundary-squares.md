@@ -9,7 +9,7 @@ This improves the deterministic lower bound of order $\sqrt n$ on the number of 
 
 ## Time cutoff
 
-For large fixed $a$ a block of $\lceil a n\log n\rceil$ unrestricted steps has expected range greater than $2n$. The deterministic-time concentration bound in the [main proof](STATUS.md) shows its probability of visiting at most $n+1$ sites is at most $n^{-\delta}$ for some $\delta>0$. Standalone range sizes on disjoint increment blocks are independent. Thus for $t_0=\lceil C_A n\log n\rceil$ with $C_A$ sufficiently large, $\Pr(T>t_0,R=n)=O(n^{-A-1})$: all completed blocks through $t_0$ would have range at most $n+1$.
+For large fixed $a$ a block of $\lceil a n\log n\rceil$ unrestricted steps has expected range greater than $2n$. The deterministic-time concentration bound in the [main proof](README.md) shows its probability of visiting at most $n+1$ sites is at most $n^{-\delta}$ for some $\delta>0$. Standalone range sizes on disjoint increment blocks are independent. Thus for $t_0=\lceil C_A n\log n\rceil$ with $C_A$ sufficiently large, $\Pr(T>t_0,R=n)=O(n^{-A-1})$: all completed blocks through $t_0$ would have range at most $n+1$.
 
 ## Excursions into squares
 
@@ -39,7 +39,7 @@ The center-missing indicators are independent across these cores under this cond
 
 ## Consequences for individual ranks
 
-For each path outside the exceptional event in (6), one of the 16 directed matchings in the [boundary-detour argument](STATUS.md#a-polynomial-upper-bound-by-adding-or-removing-two-step-excursions) has at least $c' n/s^2$ available pairs. We may therefore use a binomial averaging window $h=\lfloor c''\sqrt n/s\rfloor$. As before, bound the probability of the good paths at the target rank by the *whole* atom in each large cube; the other paths cost $O(n^{-A})$. The time comparison bounds the window mass by $O(h/(n\log^2 n)+1/\log^3 n)$. Thus for every fixed $\epsilon>0$ sufficiently small,
+For each path outside the exceptional event in (6), one of the 16 directed matchings in the [boundary-detour argument](README.md#a-polynomial-upper-bound-by-adding-or-removing-two-step-excursions) has at least $c' n/s^2$ available pairs. We may therefore use a binomial averaging window $h=\lfloor c''\sqrt n/s\rfloor$. As before, bound the probability of the good paths at the target rank by the *whole* atom in each large cube; the other paths cost $O(n^{-A})$. The time comparison bounds the window mass by $O(h/(n\log^2 n)+1/\log^3 n)$. Thus for every fixed $\epsilon>0$ sufficiently small,
 $$
  p_n=O_\epsilon\!\left(n^{-1/2+\epsilon}/\log^3 n\right).
 $$

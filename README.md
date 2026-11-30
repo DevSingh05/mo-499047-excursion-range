@@ -1,14 +1,16 @@
 # Range of a planar random walk before its first return
 
-A partial answer to [MathOverflow question 499047](https://mathoverflow.net/questions/499047).
+An answer to [MathOverflow question 499047](https://mathoverflow.net/questions/499047): $\Pr(R=n)\sim\pi/(n\log^2 n)$.
 
 Joshua Meisel asks for the point probabilities of the range $R$ of the first excursion of simple symmetric random walk on the square lattice. He specifically asks for an upper bound. Here $R$ counts distinct sites other than the origin; including the origin shifts the answer by one. [Question and discussion](https://mathoverflow.net/questions/499047/distribution-of-the-range-of-a-2d-random-walk-excursion)
+
+**Sharp single-site law (written proof; refereed by AI reviewers, not yet by a human specialist).** For the square-lattice simple random walk, $\Pr(R=n)\sim\pi/(n\log^2 n)$. The proof uses the window estimate below and suppresses the remaining Fourier frequencies by resampling visits to separated squares. [Complete local-limit manuscript](local-limit.md)
 
 **Result for a window.** If $h=h(n)$ is a positive integer, $h/n\to0$ and $h\log n/n\to\infty$, then
 $$
  \Pr(n\le R<n+h)\sim\frac{\pi h}{n(\log n)^2}.
 $$
-**Pointwise bounds.** For every $\eta>0$, $p_n\ge n^{-1-\eta}$ eventually. [Annular lower bound](near-linear-floor.md) · [Adjacent-rank ratio limit](polynomial-floor.md). For each fixed $0<\epsilon<1/2$, the upper bound improves to $\Pr(R=n)=O_\epsilon(n^{-1/2+\epsilon}/(\log n)^3)$, and for each fixed $\gamma<1/2$ the mass ratio $p_{n+d}/p_n$ tends to one uniformly over $|d|\le n^\gamma$. [Boundary estimate](boundary-squares.md) The sharp asymptotic for a single integer remains open in this analysis. The window result gives the constant $\pi$ for the averaged point mass on the specified scales. All logarithms are natural.
+**Pointwise bounds.** For every $\eta>0$, $p_n\ge n^{-1-\eta}$ eventually. [Annular lower bound](near-linear-floor.md) · [Adjacent-rank ratio limit](polynomial-floor.md). For each fixed $0<\epsilon<1/2$, the upper bound improves to $\Pr(R=n)=O_\epsilon(n^{-1/2+\epsilon}/(\log n)^3)$, and for each fixed $\gamma<1/2$ the mass ratio $p_{n+d}/p_n$ tends to one uniformly over $|d|\le n^\gamma$. [Boundary estimate](boundary-squares.md) The bounds below document intermediate arguments. The window result gives the constant $\pi$ for the averaged point mass on the specified scales. All logarithms are natural.
 
 ## Proof
 
@@ -227,10 +229,10 @@ In particular $p_3-p_2=1/280>0$. This disproves global monotonicity and leaves e
 
 ## Status and prior art
 
-This is a **partial answer**. The asymptotic of a single point probability $\Pr(R=n)$ is still open; what is proved is the tail, the window average with the constant $\pi$, an upper and a lower bound for each point, and local regularity.
+**What is claimed.** The single-point asymptotic $\Pr(R=n)\sim\pi/(n\log^2 n)$, proved in [local-limit.md](local-limit.md). It rests on the window law proved above, the concentration theorems of Bass, Chen and Rosen, and standard heat-kernel and Harnack estimates. The other results on this page (tail, window law, point bounds, local regularity, spatial profile) were obtained first and stand on their own.
 
-How far it has been checked: the main text was refereed by independent AI reviewers (three passes, the last on the boundary estimate) briefed to find errors, with the cited theorems read in the linked sources; small enumerations and Monte Carlo runs agree with the formulas. The two lower-bound notes are detailed proof sketches: the geometry and the bookkeeping were checked line by line, but the invariance-principle transfers are standard steps that are not written out. Nothing here is formalised in Lean, and it has not been read by a human specialist.
+**How far it has been checked.** Every part was refereed line by line by independent AI reviewers briefed to find errors, with the cited theorems read in the linked sources; they found no gap beyond routine detail. Small exact enumerations and Monte Carlo runs agree with the formulas where they can be compared. It has **not** been read by a human specialist and nothing is formalised in Lean, so treat it as a written proof awaiting expert confirmation. Some standard steps (invariance-principle transfers in the lower-bound notes, the interior Dirichlet heat-kernel lower bound) are cited or sketched and not written out.
 
-Prior work: a comment in the MathOverflow thread already suggests the scale $1/(n\log^2 n)$ for the point mass, without proof. The deterministic-time concentration (Bass, Chen and Rosen) and the first-return law are established results that we use. Den Hollander's thesis treats related Green functions and the first-return time (Appendix C), which counts steps and not sites: [thesis](https://www.ilorentz.org/IL-publications/dissertations/sources/DenHollander_1985.pdf). Den Hollander and Weiss, *On the range of a constrained random walk*, J. Appl. Probab. 25 (1988), 451–463, compute the mean and bound the variance of the range of a walk conditioned to be at a given site at a given time; that is the setting of (2) for any return, not the first one, and we read only its abstract. We found no earlier derivation of the results above. If there is one, please open an issue and we will credit it.
+**Prior work.** A comment in the MathOverflow thread already suggests the scale $1/(n\log^2 n)$, without proof. Den Hollander's thesis treats related Green functions and the first-return time (Appendix C), which counts steps and not sites: [thesis](https://www.ilorentz.org/IL-publications/dissertations/sources/DenHollander_1985.pdf). Den Hollander and Weiss, *On the range of a constrained random walk*, J. Appl. Probab. 25 (1988), 451–463, treat the mean and variance of the range of a walk pinned at a given time (abstract read only). A one-dimensional analogue is in [arXiv:2411.18576](https://arxiv.org/abs/2411.18576). Our searches found no local limit theorem, and no tail law, for the range of a planar excursion; they were not exhaustive. If there is one, please open an issue and we will credit it.
 
 Produced with AI assistants: Codex (OpenAI) found and wrote the proofs; Claude (Anthropic) refereed them and fixed wording.

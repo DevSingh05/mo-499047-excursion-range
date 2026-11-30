@@ -12,7 +12,7 @@ Put $m_L=\lfloor L^2/\log L\rfloor$. Throughout, a fixed large scale ratio $B$ i
 $$
  \pi t/(2\log L)+o_{\Pr}(m_L)
 $$
-uniformly in the starting site and the indicated times. This follows from the mean and concentration estimates in the [main proof](STATUS.md), since $\log t=2\log L+O(1)$.
+uniformly in the starting site and the indicated times. This follows from the mean and concentration estimates in the [main proof](README.md), since $\log t=2\log L+O(1)$.
 
 For any deterministic set $V$ with $|V|\le K m_L$, uniformly in the starting site, the expected number of its sites visited by time $t$ is $o_K(m_L)$. Indeed, on hitting $y$ by time $t$ the expected number of visits to $y$ up to time $2t$ is at least $G_t(0,0)\asymp\log t$, conditional on the hitting time and the past at that time. Summing the resulting hitting-probability inequalities and using the heat-kernel upper bound gives
 $$
