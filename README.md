@@ -8,7 +8,7 @@ Joshua Meisel asks for the point probabilities of the range $R$ of the first exc
 $$
  \Pr(n\le R<n+h)\sim\frac{\pi h}{n(\log n)^2}.
 $$
-**Pointwise bounds.** For every $\eta>0$, $p_n\ge n^{-1-\eta}$ eventually. [Annular lower bound](near-linear-floor.md) · [Adjacent-rank ratio limit](polynomial-floor.md). The upper estimate is $\Pr(R=n)=O(n^{-1/4}/(\log n)^3)$. The sharp asymptotic for a single integer remains open in this analysis. The window result gives the constant $\pi$ for the averaged point mass on the specified scales. All logarithms are natural.
+**Pointwise bounds.** For every $\eta>0$, $p_n\ge n^{-1-\eta}$ eventually. [Annular lower bound](near-linear-floor.md) · [Adjacent-rank ratio limit](polynomial-floor.md). For each fixed $0<\epsilon<1/2$, the upper bound improves to $\Pr(R=n)=O_\epsilon(n^{-1/2+\epsilon}/(\log n)^3)$, and for each fixed $\gamma<1/2$ the mass ratio $p_{n+d}/p_n$ tends to one uniformly over $|d|\le n^\gamma$. [Boundary estimate](boundary-squares.md) The sharp asymptotic for a single integer remains open in this analysis. The window result gives the constant $\pi$ for the averaged point mass on the specified scales. All logarithms are natural.
 
 ## Proof
 
@@ -229,7 +229,7 @@ In particular $p_3-p_2=1/280>0$. This disproves global monotonicity and leaves e
 
 This is a **partial answer**. The asymptotic of a single point probability $\Pr(R=n)$ is still open; what is proved is the tail, the window average with the constant $\pi$, an upper and a lower bound for each point, and local regularity.
 
-How far it has been checked: the main text was refereed twice by independent AI reviewers briefed to find errors, with the cited theorems read in the linked sources; small enumerations and Monte Carlo runs agree with the formulas. The two lower-bound notes are detailed proof sketches: the geometry and the bookkeeping were checked line by line, but the invariance-principle transfers are standard steps that are not written out. Nothing here is formalised in Lean, and it has not been read by a human specialist.
+How far it has been checked: the main text was refereed by independent AI reviewers (three passes, the last on the boundary estimate) briefed to find errors, with the cited theorems read in the linked sources; small enumerations and Monte Carlo runs agree with the formulas. The two lower-bound notes are detailed proof sketches: the geometry and the bookkeeping were checked line by line, but the invariance-principle transfers are standard steps that are not written out. Nothing here is formalised in Lean, and it has not been read by a human specialist.
 
 Prior work: a comment in the MathOverflow thread already suggests the scale $1/(n\log^2 n)$ for the point mass, without proof. The deterministic-time concentration (Bass, Chen and Rosen) and the first-return law are established results that we use. Den Hollander's thesis treats related Green functions and the first-return time (Appendix C), which counts steps and not sites: [thesis](https://www.ilorentz.org/IL-publications/dissertations/sources/DenHollander_1985.pdf). Den Hollander and Weiss, *On the range of a constrained random walk*, J. Appl. Probab. 25 (1988), 451–463, compute the mean and bound the variance of the range of a walk conditioned to be at a given site at a given time; that is the setting of (2) for any return, not the first one, and we read only its abstract. We found no earlier derivation of the results above. If there is one, please open an issue and we will credit it.
 
